@@ -1,0 +1,58 @@
+<<!DOCTYPE html> <!-- define que o documento está usando HTML5 -->
+<html lang="pt-BR"> <!-- idioma padrão do site é português-brasil -->
+
+<head>
+<meta charset="UTF-8"> <!-- garante acentuação correta -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<!-- deixa a página responsiva em celulares -->
+
+<title>Quiz da Mondelēz</title> <!-- título que aparece na aba do navegador -->
+
+<!-- aqui eu puxo meu arquivo CSS separado -->
+<link rel="stylesheet" href="css/style.css"> <!-- conecta o arquivo de estilos -->
+</head>
+
+<body>
+
+<header>
+    <!-- título principal da página -->
+    <h1>Quiz sobre a Mondelēz</h1> <!-- texto exibido no topo -->
+</header>
+
+<!-- Tela inicial antes de começar o quiz -->
+<div id="start-screen"> <!-- bloco exibido antes de iniciar o quiz -->
+    <h2>Bem-vindo ao Quiz!</h2> <!-- subtítulo de boas-vindas -->
+    <p>Clique no botão abaixo para começar.</p> <!-- breve instrução -->
+
+    <!-- botão que chama a função lá no JS -->
+    <button onclick="startQuiz()">Iniciar Quiz</button>
+    <!-- ao clicar, chama a função startQuiz() do arquivo quiz.js -->
+</div>
+
+<!-- Aqui fica a parte do quiz mesmo -->
+<main id="quiz-container"> <!-- container onde o quiz acontece; começa oculto no CSS -->
+    
+    <!-- cronômetro que vai mostrando o tempo -->
+    <div id="timer">Tempo: <span id="time-left"></span>s</div> 
+    <!-- "time-left" é preenchido via JavaScript -->
+
+    <!-- onde eu coloco o texto da pergunta via JS -->
+    <div class="question" id="question-text"></div> 
+    <!-- cada nova pergunta substitui esse conteúdo -->
+
+    <!-- aqui o JS cria os botões das alternativas -->
+    <div class="options" id="options"></div>
+    <!-- JS insere <button> aqui dinamicamente para cada alternativa -->
+
+</main>
+
+<footer>
+    <!-- só um rodapé padrão pra ficar bonitinho -->
+    <p>@2025 - Quiz da Mondelēz</p> <!-- texto simples no fim da página -->
+</footer>
+
+<!-- aqui puxo o arquivo das perguntas -->
+<script src="js/quiz.js"></script> <!-- importa o arquivo JavaScript principal -->
+
+</body>
+</html>

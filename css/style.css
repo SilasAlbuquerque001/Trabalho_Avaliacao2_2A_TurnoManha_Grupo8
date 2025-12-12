@@ -1,0 +1,126 @@
+/* ----------- Estilo geral da página ----------- */
+body{
+    font-family: Arial, sans-serif; /* define a fonte padrão do site */
+    background-size: cover; /* faz a imagem de fundo cobrir toda a tela */
+    background-position: center; /* centraliza o fundo */
+    margin:0; /* remove margem padrão do body */
+
+    min-height:100vh; /* faz o body ter altura mínima igual à altura da tela */
+    display:flex; /* transforma o body em flex container */
+    flex-direction:column; /* posiciona header em cima, conteúdo no meio e footer abaixo */
+}
+
+/* ----------- HEADER (topo do site) ----------- */
+header{
+    background:#5b0153; /* cor de fundo roxa padrão da marca */
+    color:#fff; /* texto branco */
+    text-align:center; /* centraliza o texto dentro do header */
+    padding:10px; /* espaçamento interno */
+    margin:0; /* remove margens padrão */
+}
+
+header h1{
+    margin:0; /* remove margem padrão */
+    padding:0; /* remove padding padrão */
+}
+
+/* ----------- MAIN (parte central) ----------- */
+main{
+    flex:1; /* faz o main ocupar o espaço restante entre header e footer */
+}
+
+/* ----------- FOOTER ----------- */
+footer{
+    background:#5b0153; /* cor igual ao header */
+    color:#fff; /* texto branco */
+    text-align:center; /* centraliza texto */
+    padding:10px; /* espaçamento interno */
+}
+
+/* ----------- TELA DE INÍCIO DO QUIZ ----------- */
+#start-screen{
+    position: relative; /* permite usar o ::before como camada */
+    flex:1; /* ocupa espaço vertical no layout principal */
+
+    /* centralização do conteúdo */
+    display:flex;
+    flex-direction:column;
+    justify-content:center; /* centraliza verticalmente */
+    align-items:center; /* centraliza horizontalmente */
+    text-align:center; /* alinha textos ao centro */
+
+    padding:20px; /* espaçamento interno */
+
+    /* imagem de fundo da tela inicial */
+    background: url("../imagens/Tela-Start.jpg") no-repeat center center;
+    background-size: cover; /* faz a imagem cobrir todo espaço */
+}
+
+/* camada escura por cima da imagem pra facilitar a leitura */
+#start-screen::before{
+    content:""; /* necessário para criar o pseudo-elemento */
+    position:absolute; /* posição absoluta dentro do start-screen */
+    top:0; /* começa do topo */
+    left:0; /* encostado na esquerda */
+
+    width:100%; /* cobre toda a largura */
+    height:100%; /* cobre toda a altura */
+    background: rgba(0,0,0,0.5); /* camada preta com 50% de transparência */
+}
+
+/* garante que o texto fique por cima da camada escura */
+#start-screen *{
+    position:relative; /* faz cada elemento ficar acima do ::before */
+    color:white; /* deixa todos os textos brancos */
+}
+
+/* ----------- textos da tela inicial ----------- */
+#start-screen h2{
+    font-size:26px; /* tamanho maior para destaque */
+    margin-bottom:10px; /* espaço inferior */
+}
+
+#start-screen p{
+    font-size:16px; /* tamanho padrão de parágrafo */
+    margin-bottom:20px; /* espaço inferior */
+}
+
+/* ----------- botão para iniciar o quiz ----------- */
+#start-screen button{
+    padding:12px 30px; /* aumenta área clicável */
+    font-size:18px; /* deixa o texto maior */
+    border:none; /* remove borda padrão */
+    border-radius:6px; /* bordas arredondadas */
+    background:#5b0153; /* cor padrão */
+    color:#fff; /* texto branco */
+    cursor:pointer; /* muda cursor para mãozinha */
+}
+
+#start-screen button:hover{
+    background:#5b0153; /* mantém a cor (pode alterar se quiser um efeito) */
+}
+
+/* ----------- container do quiz ----------- */
+#quiz-container{
+    display:none; /* só aparece depois que o usuário inicia o quiz */
+
+    background: rgba(255,255,255,0.9); /* fundo branco translúcido */
+    max-width:768px; /* largura máxima do container */
+    margin:20px auto; /* centralizado com margens acima/abaixo */
+    padding:15px; /* espaçamento interno */
+    border-radius:10px; /* cantos arredondados */
+}
+
+/* texto da pergunta */
+.question{
+    font-size:20px; /* tamanho maior para destaque */
+    margin-bottom:15px; /* espaço após a pergunta */
+}
+
+/* botões das alternativas */
+.options button{
+    width:100%; /* botão ocupa toda a largura do container */
+    padding:10px; /* altura interna */
+    margin:5px 0; /* espaçamento entre os botões */
+    cursor:pointer; /* cursor de mãozinha */
+}
